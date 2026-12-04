@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Воронка HR · HH</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <span class="logo" aria-hidden="true">hh</span>
+    <div><h1>Воронка HR</h1><p>Контакты и пакеты HeadHunter</p></div>
+  </header>
+
+  <nav aria-label="Разделы расширения">
+    <button type="button" data-panel="contacts" aria-pressed="true">Контакты</button>
+    <button type="button" data-panel="quotas" aria-pressed="false">Пакеты и очередь</button>
+  </nav>
+
+  <main>
+    <section id="contacts" aria-label="Контакты">
+      <p id="contact-status" class="note">Откройте резюме кандидата на hh.kz или hh.ru.</p>
+      <div id="contact-fields" hidden>
+        <div class="field">
+          <label for="contact-name">Ф. И. О.</label>
+          <div class="row"><input id="contact-name" maxlength="200" autocomplete="off"><button type="button" data-copy="name" aria-label="Копировать Ф. И. О.">Копировать</button></div>
+        </div>
+        <div class="field">
+          <label for="contact-phone">Прямой телефон</label>
+          <div class="row"><input id="contact-phone" type="tel" maxlength="30" autocomplete="off" list="phone-options"><button type="button" data-copy="phone" aria-label="Копировать телефон">Копировать</button></div>
+          <datalist id="phone-options"></datalist>
+        </div>
+        <button type="button" id="transfer-contact" class="primary full">Вбить в Воронку</button>
+        <div class="contact-actions">
+          <button type="button" data-copy="both">Копировать для CRM</button>
+          <button type="button" id="refresh-contact">Считать с HH ещё раз</button>
+          <button type="button" id="queue-current">Добавить в очередь</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quotas" aria-label="Пакеты и очередь" hidden>
+      <h2>Остатки пакетов</h2>
+      <p class="note">Укажите остаток и срок из меню HH «Баланс и услуги». Расширение напомнит об окончании за сутки.</p>
+      <ul id="packages" class="item-list"></ul>
+      <details id="package-editor">
+        <summary>Добавить пакет</summary>
+        <form id="package-form">
+          <input type="hidden" id="package-id">
+          <label class="field">Название пакета<input id="package-name" required maxlength="60" placeholder="Например, Алматы · продажи"></label>
+          <label class="field">Остаток контактов<input id="package-remaining" type="number" required min="0" max="1000000" step="1" inputmode="numeric"></label>
+          <label class="field">Дата и время окончания<input id="package-expires" type="datetime-local" required></label>
+          <p id="package-timezone" class="note"></p>
+          <div class="contact-actions"><button type="submit" class="primary">Сохранить</button><button type="button" id="cancel-package">Отмена</button></div>
+        </form>
+      </details>
+
+      <hr>
+      <h2>Очередь резюме <span id="queue-count"></span></h2>
+      <p class="note">Добавьте подходящие резюме из раздела «Контакты». Открывайте контакты на самом HH после сверки пакета.</p>
+      <ul id="queue" class="item-list"></ul>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

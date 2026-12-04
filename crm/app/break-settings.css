@@ -1,0 +1,70 @@
+.bs-dialog{width:min(900px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid #b7c8e0;border-radius:16px;background:#fff;color:#1e293b;box-shadow:0 24px 80px #102b4b33;font-family:var(--font);overflow:auto}
+.bs-dialog::backdrop{background:#10233a99;backdrop-filter:blur(3px)}
+.bs-dialog button,.bs-dialog select,.bs-dialog input[type=checkbox],.bs-dialog input[type=range],.bs-dialog input[type=file],.bs-dialog label:has(input[type=checkbox]){cursor:pointer}
+.bs-dialog button:disabled,.bs-dialog input:disabled,.bs-dialog select:disabled{cursor:not-allowed;opacity:.6}
+.bs-dialog button,.bs-dialog input:not([type=checkbox]):not([type=range]),.bs-dialog select{min-height:44px}
+.bs-dialog :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.bs-header{padding:23px 25px 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;border-bottom:1px solid #e2e8f3;background:#f7faff}
+.bs-header h2{font-size:23px;line-height:1.25;letter-spacing:-.5px;margin:5px 0 8px;font-weight:650}
+.bs-header>div>p:last-child{color:#52657d;font-size:12px;line-height:1.7}
+.bs-kicker{display:flex;align-items:center;gap:7px;color:#2457a8;font-size:11px;font-weight:550}
+.bs-header>.icon-button{flex-shrink:0;min-width:44px;min-height:44px;border:1px solid #a3b5cc;background:#fff;border-radius:8px}
+.bs-content{padding:23px 25px 28px;display:grid;gap:25px;min-width:0;border:0;margin:0}
+.bs-section+.bs-section{border-top:1px solid #dce5f2;padding-top:25px}
+.bs-section-heading{display:flex;gap:11px;align-items:flex-start;margin-bottom:20px}
+.bs-section-heading>svg{color:#2563eb;flex-shrink:0;margin-top:1px}
+.bs-section-heading h3{font-size:16px;line-height:1.35;font-weight:650;margin:0}
+.bs-section-heading p{font-size:11px;line-height:1.7;color:#52657d;margin-top:5px}
+.bs-form{display:grid;gap:16px}
+.bs-fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:17px;align-items:start}
+.bs-field{min-width:0;display:grid;gap:7px;font-size:12px;font-weight:550;color:#334155}
+.bs-field>input,.bs-field>select{width:100%;min-width:0;max-width:100%;border:1px solid #9aaec8;border-radius:7px;padding:10px 12px;background:#fff;color:#1e293b;font-family:var(--font);font-size:12px;font-weight:450}
+.bs-field>input:hover,.bs-field>select:hover{box-shadow:0 0 0 1px #9aaec8}
+.bs-field>input[type=range]{padding:0;margin:6px 0 0;min-height:30px;accent-color:#2563eb;border:0;box-shadow:none}
+.bs-field small,.bs-help{font-size:11px;font-weight:400;color:#52657d;line-height:1.8}
+.bs-checkbox{display:flex;align-items:center;gap:10px;min-height:44px;font-size:12px;font-weight:450;line-height:1.7;color:#334155}
+.bs-checkbox>input,.bs-days input{width:18px;height:18px;min-width:18px;min-height:18px;accent-color:#2563eb;flex-shrink:0;margin:0}
+.bs-checkbox:hover{text-decoration:underline;text-underline-offset:3px}
+.bs-checkbox:has(.hr-field-message){flex-wrap:wrap;row-gap:5px}
+.bs-checkbox .hr-field-message{order:3;flex-basis:100%;margin-top:0}
+.bs-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
+.bs-actions .button,.bs-upload>.button,.bs-browser-options>.button{font-size:12px;min-height:44px;padding:11px 16px;border-radius:7px}
+.bs-spread{justify-content:space-between}
+.bs-browser-options{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 17px;border:1px solid #bfd2ec;border-radius:9px;background:#f4f8ff;margin-bottom:20px}
+.bs-browser-options strong{font-size:12px;font-weight:550;color:#234d88}
+.bs-browser-options p{font-size:11px;line-height:1.8;color:#52657d;margin-top:4px;max-width:510px}
+.bs-browser-options>.button{flex-shrink:0;white-space:nowrap}
+.bs-upload{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border-top:1px solid #e2e8f3;margin-top:20px;padding-top:20px}
+.bs-upload input[type=file]{padding:8px;font-size:11px;line-height:1.7;overflow:hidden}
+.bs-upload input[type=file]::file-selector-button{font-family:var(--font);font-size:11px;color:#1e4e96;background:#edf4ff;border:1px solid #b2c8e8;border-radius:4px;min-height:28px;padding:4px 9px;margin-right:10px;cursor:pointer}
+.bs-upload .bs-field:has(input[data-hr-feedback=invalid]){color:#b42318}
+.bs-desktop{margin:20px 0 0;background:#fbfcff;border-color:#dce5f2}
+.bs-desktop strong{color:#334155}
+.bs-error{margin:0;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.bs-success{display:flex;align-items:flex-start;gap:9px;margin:0;padding:12px 14px;border-left:3px solid #268354;background:#effaf2;color:#166534;font-size:12px;line-height:1.8;border-radius:4px}
+.bs-success>svg{margin-top:2px;flex-shrink:0}
+.bs-conflict{padding:13px 15px;border:1px solid #ddbe80;background:#fff8e9;border-radius:7px;font-size:12px;line-height:1.8;color:#795010}
+.bs-conflict>.button{margin-top:10px}
+.bs-slots{display:grid;gap:14px}
+.bs-slot{margin:0;padding:16px;border:1px solid #c5d3e5;border-radius:9px;min-width:0;background:#fcfdff}
+.bs-slot>legend{font-size:11px;color:#52657d;padding:0 7px;font-weight:550}
+.bs-slot-fields{display:grid;grid-template-columns:minmax(0,1fr) 115px 115px 44px;gap:12px;align-items:start}
+.bs-delete{min-width:44px;min-height:44px;margin-top:23px;border:1px solid #baacac;background:#fff;color:#9d3b35;border-radius:7px;flex-shrink:0}
+.bs-delete:not(:disabled):hover{background:#fff0ee;outline:1px solid #9d3b35;outline-offset:-2px}
+.bs-slot-bottom{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;border-top:1px solid #e2e8f3;padding-top:10px}
+.bs-days{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0}
+.bs-days>legend{font-size:10px;color:#52657d;margin-bottom:4px}
+.bs-days>label{min-height:44px;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:450;padding:0 2px;cursor:pointer}
+.bs-days>label:hover{text-decoration:underline;text-underline-offset:3px}
+.bs-schedule-list{list-style:none;padding:0;margin:0;border-top:1px solid #dce5f2}
+.bs-schedule-list>li{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid #dce5f2}
+.bs-schedule-list strong{display:block;font-size:13px;font-weight:550}
+.bs-schedule-list span{display:block;font-size:11px;color:#52657d;margin-top:4px}
+.bs-schedule-list time{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:550;color:#2457a8}
+.bs-schedule-list+.bs-help{margin-top:12px}
+.bs-confirm{padding:10px 12px;border:1px solid #bfd2ec;background:#f4f8ff;border-radius:7px;align-items:flex-start}
+.bs-confirm>input{margin-top:3px}
+@media(max-width:760px){.bs-slot-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.bs-slot-fields>.bs-field:first-child{grid-column:1/-1}.bs-slot-fields>.bs-delete{grid-column:3;grid-row:2}.bs-upload{grid-template-columns:1fr}.bs-upload>.button{justify-self:start}.bs-browser-options{align-items:flex-start;flex-direction:column;gap:12px}.bs-browser-options>.button{align-self:flex-start}.bs-fields{grid-template-columns:1fr}.bs-slot-bottom{gap:8px}.bs-slot-bottom>.bs-checkbox{width:100%}.bs-days{gap:7px}}
+@media(max-width:480px){.bs-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:12px}.bs-header{padding:18px 16px;gap:12px}.bs-header h2{font-size:20px}.bs-header>div>p:last-child{font-size:11px}.bs-content{padding:18px 16px 22px;gap:22px}.bs-section+.bs-section{padding-top:22px}.bs-slot{padding:12px}.bs-slot-fields{gap:9px}.bs-slot-fields input{padding:9px 8px;font-size:11px}.bs-actions{justify-content:stretch}.bs-actions>.button{flex:1;justify-content:center}.bs-spread{gap:12px}.bs-schedule-list>li{gap:12px}.bs-schedule-list time{font-size:13px}.bs-days{gap:4px}.bs-days>label{font-size:10px;gap:3px}.bs-days input{width:16px;height:16px;min-width:16px;min-height:16px}}
+@media(prefers-reduced-motion:no-preference){.bs-dialog{animation:hr-dialog-enter 180ms ease-out}.bs-success{animation:hr-feedback-enter 180ms ease-out}}
+@media(prefers-reduced-motion:reduce){.bs-dialog,.bs-success{animation:none!important}.bs-dialog button,.bs-dialog input,.bs-dialog select{transition:none!important}}

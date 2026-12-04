@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "HH — архив и локальная CRM",
+  "version": "4.1.0",
+  "description": "Сбор резюме и контактов по страницам выдачи hh.kz, локальный просмотр и выгрузка в Excel.",
+  "action": {
+    "default_title": "Резюме hh.kz в Excel",
+    "default_popup": "launcher.html"
+  },
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.hh.kz/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none';"
+  }
+}

@@ -1,0 +1,11 @@
+import type { Role } from './types';
+export type Media = { id:string; name:string; mime:string; size:number };
+export type Profile = { id:string; name:string; role:Role; active:boolean; bio:string; avatar:string; online:boolean; activity:string; lastSeen:number; hires:number; monthHires:number; calls:number; monthCalls:number; monthTarget:number };
+export type Assignment = { recruiterId:string; target:number; filled:number; from?:string; until?:string };
+export type Vacancy = { id:string; city:string; direction:string; total:number; openedOn:string; note:string; assignments:Assignment[]; version:number; filled:number; remaining:number; overfill:number };
+export type CityAvatar = { city:string; mediaId:string };
+export type Message = { reply?:null|{id:number;body:string;senderName:string};editedAt?:string;pinned?:boolean;version?:number;reactions?:{sticker:string;count:number;mine:boolean}[]; id:number; channel:string; senderId:string; senderName:string; body:string; media:Media[]; sticker:string; candidate:null|{id:string;name:string}; createdAt:string };
+export type Topic = { id:string; title:string };
+export type Post = { pinned?:boolean;required?:boolean;acknowledged?:boolean;acknowledgedCount?:number;readers?:{name:string;readAt:string}[]; id:string; topicId:string; title:string; body:string; authorId:string; authorName:string; media:Media[]; sticker:string; createdAt:string; updatedAt:string; version:number; reactions:{sticker:string;count:number;mine:boolean}[] };
+export type TeamData = { profiles:Profile[]; vacancies:Vacancy[]; cities:CityAvatar[]; topics:Topic[]; posts:Post[]; unread:number; activityLog:{id:number;actorName:string;action:string;createdAt:string}[] };
+export const STICKERS = ['✅','❌','🔥','👏','💙','🎉'] as const;

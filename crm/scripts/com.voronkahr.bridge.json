@@ -1,0 +1,7 @@
+{
+  "name": "com.voronkahr.bridge",
+  "description": "Starts the local Voronka HR server",
+  "path": "hh-bridge-host.bat",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://onjgnljghdgomcnigpgogjgegjijljpn/"]
+}

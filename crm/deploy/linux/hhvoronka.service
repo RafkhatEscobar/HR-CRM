@@ -1,0 +1,27 @@
+[Unit]
+Description=Воронка HR
+After=network.target
+
+[Service]
+Type=exec
+User=hhvoronka
+Group=hhvoronka
+WorkingDirectory=/opt/hhvoronka
+Environment=NEXT_PUBLIC_HR_BASE_PATH=/hhvoronka
+Environment=HOST=127.0.0.1
+Environment=PORT=1223
+Environment=HR_DB_PATH=/var/lib/hhvoronka/hr.sqlite
+Environment=HR_REQUIRE_PRODUCTION=1
+EnvironmentFile=-/etc/hhvoronka.env
+ExecStartPre=/bin/bash /opt/hhvoronka/start-linux.sh check-admin
+ExecStart=/bin/bash /opt/hhvoronka/start-linux.sh start
+Restart=on-failure
+RestartSec=5s
+StateDirectory=hhvoronka
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+.sidebar-menu {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+
+.sidebar-menu nav button:focus-visible {
+  outline-offset: -3px;
+}
+
+.sidebar-bottom {
+  flex: none;
+  padding-block: 16px env(safe-area-inset-bottom, 0px);
+}
+
+.sidebar-bottom .wp-install-help {
+  max-height: min(28dvh, 10rem);
+  overflow-y: auto;
+}
+
+.topbar .breadcrumb{min-width:0}.topbar .breadcrumb strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr-top-favorites{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;margin-left:4px;border:1px solid transparent;border-radius:9px;color:#557098;background:transparent;transition:color 150ms,background-color 150ms,border-color 150ms,transform 150ms}
+.hr-top-favorites:hover{color:#a9670b;background:#fff8e7;border-color:#f4dcaa}.hr-top-favorites[aria-current="page"]{color:#a9670b;background:#fff5df;border-color:#edcf91}.hr-top-favorites:active{transform:scale(.93)}.hr-top-favorites:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+.hr-top-favorites-count{position:absolute;top:-3px;right:-5px;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;background:#2563eb;color:#fff;border:2px solid #fff;font-size:calc(8px * var(--hr-font-scale,1));line-height:1;font-weight:650;font-variant-numeric:tabular-nums;animation:hr-favorite-count 180ms ease-out}
+@keyframes hr-favorite-count{from{transform:scale(.65);opacity:.3}to{transform:scale(1);opacity:1}}
+@media(min-width:1151px) and (max-width:1500px){.topbar .today-label,.topbar .access-chip,.topbar .topbar-divider{display:none}.topbar .cs-inline{width:180px}.topbar .breadcrumb>span{display:none}.topbar .topbar-right{gap:10px!important}}
+@media(max-width:760px){.hr-top-favorites{width:31px;height:31px;flex-basis:31px;margin-left:0}.topbar .breadcrumb{gap:7px}}
+@media(max-width:400px){.topbar .breadcrumb{flex:0 0 65px;min-width:65px;gap:6px}.topbar .breadcrumb .mobile-menu{padding-inline:0;min-width:27px}}
+@media(prefers-reduced-motion:reduce){.hr-top-favorites{transition:none}.hr-top-favorites-count{animation:none}}

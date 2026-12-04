@@ -1,0 +1,57 @@
+:root {
+  --font: var(--font-golos), 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font);
+}
+
+.brand {
+  font-weight: 650;
+  letter-spacing: -.6px;
+  line-height: 1.2;
+}
+
+.sidebar .brand {
+  font-size: 24px;
+}
+
+.brand-light {
+  font-weight: 450;
+  margin-left: 1px;
+}
+
+.brand small,
+.login-art .brand small {
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  line-height: 1.5;
+}
+
+.login-art .brand {
+  font-size: 26px;
+}
+
+.loading-brand {
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -.6px;
+  color: var(--ink);
+}
+
+.candidate-table,
+.stat-value,
+.today-label,
+.wp-comparison,
+.tw-ranking {
+  font-variant-numeric: tabular-nums;
+}

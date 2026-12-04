@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резюме hh.kz — просмотр и Excel</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="xlsx.js" defer></script>
+  <script src="hh-page.js" defer></script>
+  <script src="hh-detail.js" defer></script>
+  <script src="assets.js" defer></script>
+  <script src="session.js" defer></script>
+  <script src="archive.js" defer></script>
+  <script src="crm.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">hh.kz / выгрузка для подбора</p>
+      <h1>Резюме hh.kz</h1>
+      <p id="header-note">Выберите кандидатов, задайте число страниц и лимит открытий. Собранные резюме можно просмотреть здесь и скачать одним файлом Excel.</p>
+    </header>
+
+    <section aria-labelledby="crm-heading">
+      <h2 id="crm-heading">Локальная CRM</h2>
+      <label for="crm-url">Адрес CRM</label>
+      <input id="crm-url" type="url" value="http://127.0.0.1:1223/voronkahr">
+      <p class="hint">Откройте CRM в этом браузере и войдите в аккаунт. После подключения каждое собранное резюме будет отправляться во вкладку «База кандидатов HH».</p>
+      <div class="actions"><button id="crm-connect" type="button">Подключить CRM</button><button id="crm-sync" type="button" class="secondary">Отправить весь архив в CRM</button></div>
+      <p id="crm-status" role="status" class="notice">CRM не подключена. Сбор и архив работают самостоятельно.</p>
+    </section>
+    <section id="source" aria-labelledby="source-title">
+      <h2 id="source-title"><span class="step">1</span> Открытая вкладка hh.kz</h2>
+      <p>Откройте поиск резюме с нужными фильтрами. Панель начнёт с текущей страницы и при запуске сможет сама перейти к следующим.</p>
+      <button type="button" id="preview">Загрузить список с вкладки hh.kz</button>
+      <p id="preview-status" role="status" aria-live="polite" class="notice" hidden></p>
+    </section>
+
+    <section aria-labelledby="selection-title" id="selection" hidden>
+      <h2 id="selection-title"><span class="step">2</span> Резюме, страницы и квота</h2>
+      <p id="search-summary"></p>
+      <p class="hint" id="search-notice" hidden></p>
+      <div class="actions" id="selection-actions" hidden>
+        <button type="button" class="secondary" id="select-all">Выбрать все на странице</button>
+        <button type="button" class="secondary" id="clear-selection">Снять выбор</button>
+      </div>
+      <div class="list" id="resume-list" aria-label="Резюме из поиска" hidden></div>
+
+      <div id="run-controls" hidden>
+        <div class="settings">
+          <div>
+            <label for="max-pages">Страниц за запуск</label>
+            <input id="max-pages" type="number" inputmode="numeric" min="0" step="1" value="200" required aria-describedby="pages-note">
+            <p class="hint" id="pages-note">1 — только текущая страница. 0 — до конца выдачи. После первой страницы обрабатываются все карточки по текущим фильтрам.</p>
+          </div>
+          <div>
+            <label for="limit">Лимит новых открытий</label>
+            <input id="limit" type="number" inputmode="numeric" min="0" step="1" value="0" required aria-describedby="limit-note">
+            <p class="hint" id="limit-note">Общий лимит на весь запуск. При 0 собираются видимые данные и уже открытые контакты.</p>
+          </div>
+        </div>
+        <p id="run-summary" class="summary" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="start" disabled>Начать сбор</button>
+          <button type="button" class="secondary" id="stop" hidden>Остановить</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="results-title" id="results">
+      <h2 id="results-title"><span class="step" id="result-step">3</span> Просмотр и Excel</h2>
+      <dl class="counts" id="run-metrics" hidden>
+        <div><dt>Страниц за запуск</dt><dd id="pages">0</dd></div>
+        <div><dt>Обработано за запуск</dt><dd id="processed">0</dd></div>
+        <div><dt>Попыток открытия</dt><dd id="attempted">0</dd></div>
+        <div><dt>Всего строк в файле</dt><dd id="collected">0</dd></div>
+        <div><dt>Пропущено</dt><dd id="skipped">0</dd></div>
+      </dl>
+      <p id="run-status" role="status" aria-live="polite" class="notice" hidden></p>
+      <div class="actions">
+        <button type="button" id="download" disabled>Скачать Excel</button>
+        <button type="button" id="archive-download" class="secondary">Скачать архив JSON</button>
+        <button type="button" id="archive-import" class="secondary">Открыть архив JSON</button>
+        <input id="archive-file" type="file" accept=".json" hidden>
+        <button type="button" id="import" class="secondary">Открыть отчёт Excel</button>
+        <input id="report-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      </div>
+      <p class="hint">Резюме сохраняются в браузере после каждой записи и восстанавливаются при открытии панели. Архив JSON содержит все собранные поля и разделы резюме. Можно открыть неизменённый XLSX, созданный расширением. Импорт добавляет его записи в список.</p>
+      <p id="file-status" role="status" aria-live="polite" class="notice" hidden></p>
+      <div id="viewer" hidden>
+        <label for="filter">Поиск по списку</label>
+        <input id="filter" type="search" placeholder="ФИО, должность, телефон или текст резюме" autocomplete="off">
+        <p id="filter-status" class="hint"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Собранные резюме" id="results-table">
+          <table>
+            <thead><tr><th scope="col">Кандидат</th><th scope="col">Должность</th><th scope="col">Город</th><th scope="col">Контакты</th><th scope="col">Действие</th></tr></thead>
+            <tbody id="record-list"></tbody>
+          </table>
+        </div>
+        <nav class="actions viewer-nav" aria-label="Страницы собранных резюме" id="viewer-nav">
+          <button type="button" id="viewer-prev" class="secondary">Назад</button>
+          <span id="viewer-page"></span>
+          <button type="button" id="viewer-next" class="secondary">Вперёд</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

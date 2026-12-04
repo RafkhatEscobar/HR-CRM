@@ -1,0 +1,158 @@
+.picker {
+  position: relative;
+  flex: 0 1 168px;
+  min-width: 103px;
+}
+
+.pickerLabel {
+  display: grid;
+  gap: 3px;
+  color: #526c91;
+  font-size: calc(10px * var(--hr-font-scale, 1));
+  font-weight: 600;
+}
+
+.pickerControl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 5px 0 8px;
+  border: 1px solid #dbe5f3;
+  border-radius: 8px;
+  background: #f5f8fe;
+}
+
+.pickerControl select {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  color: #254979;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.pickerError {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 4px);
+  left: 0;
+  width: min(240px, 65vw);
+  padding: 6px 8px;
+  border: 1px solid #f2c4bd;
+  border-radius: 6px;
+  background: #fff7f5;
+  color: #992f23;
+  line-height: 1.4;
+}
+
+.dot {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #162b492e;
+  border-radius: 50%;
+  background: #9caabd;
+}
+
+.panelStack {
+  display: grid;
+  gap: 20px;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: #415d7e;
+  font-size: calc(12px * var(--hr-font-scale, 1));
+}
+
+.table th,
+.table td {
+  border-top: 1px solid #e7edf7;
+  padding: 12px 20px;
+}
+
+.table thead {
+  background: #f5f8fd;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 4px 9px;
+  border: 1px solid #e0e8f4;
+  border-radius: 16px;
+  color: #2b496d;
+  background: #f7f9fc;
+  font-size: calc(11px * var(--hr-font-scale, 1));
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 4px 20px 16px;
+}
+
+.editor label:first-child {
+  flex: 1 1 180px;
+}
+
+.editor input[type='color'] {
+  width: 62px;
+  min-height: 38px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.dictionary {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dictionary li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  border-top: 1px solid #e7edf7;
+  padding: 10px 20px;
+}
+
+.dictionaryStatus,
+.dictionaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dictionaryStatus small,
+.empty {
+  color: #5f7593;
+}
+
+.empty,
+.error {
+  padding: 12px 20px;
+  font-size: calc(12px * var(--hr-font-scale, 1));
+}
+
+.error {
+  color: #9a3225;
+}

@@ -1,0 +1,1359 @@
+.hr-font-settings{position:relative;flex-shrink:0}
+.hr-font-trigger{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#536a88}
+.hr-font-trigger:hover,.hr-font-trigger[aria-expanded=true]{background:#eaf2ff;color:#1d5aca}
+.hr-font-panel{position:fixed;top:68px;right:24px;z-index:95;width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - 82px);overflow:auto;padding:20px;background:#fff;color:#1e293b;border:1px solid #cbd8ec;border-radius:13px;box-shadow:0 16px 50px #142b5026;font-family:var(--font);font-size:calc(12px * var(--hr-font-scale,1));line-height:1.5;animation:hr-font-enter 150ms ease-out}
+.hr-font-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:19px}
+.hr-font-heading span{font-size:calc(9px * var(--hr-font-scale,1));letter-spacing:1.2px;color:#647d9d}
+.hr-font-panel .hr-font-heading h2{font-size:calc(19px * var(--hr-font-scale,1));margin-top:3px;line-height:1.3;color:#16345d}
+.hr-font-heading .icon-button{display:flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;border-radius:7px;background:#f1f5fb}
+.hr-font-field{display:grid;gap:7px;font-weight:550;margin-bottom:17px}
+.hr-font-field select{width:100%;min-height:40px;font:inherit;font-weight:450;border:1px solid #adbed6;border-radius:7px;background:#fff;padding:9px 11px;color:#1e293b}
+.hr-font-size>span{display:block;margin-bottom:8px;font-weight:550}
+.hr-font-size>div{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #adbed6;border-radius:8px;overflow:hidden}
+.hr-font-size button{min-height:42px;display:flex;align-items:center;justify-content:center;gap:5px;color:#2057a5;background:#f4f8ff;font-size:inherit;font-weight:600}
+.hr-font-size button:hover:not(:disabled){background:#e7f0ff}
+.hr-font-size button:disabled{background:#f5f7fb;color:#738399;opacity:.65}
+.hr-font-size output{display:flex;align-items:center;justify-content:center;font-size:calc(14px * var(--hr-font-scale,1));font-variant-numeric:tabular-nums;border-inline:1px solid #adbed6}
+.hr-font-preview{margin-top:17px!important;padding:13px 14px;background:#f5f8fd;border:1px solid #e0e8f4;border-radius:8px;color:#64748b;font-size:calc(11px * var(--hr-font-scale,1));line-height:1.7;overflow-wrap:anywhere}
+.hr-font-preview strong{font-size:calc(15px * var(--hr-font-scale,1));font-weight:550;color:#1d3b65}
+.hr-font-help{font-size:calc(10px * var(--hr-font-scale,1));line-height:1.7;color:#63758d;margin-top:12px!important}
+.hr-font-error{color:#9c3f24;font-size:calc(11px * var(--hr-font-scale,1));line-height:1.6;margin-top:10px!important}
+.hr-font-reset{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin-top:15px;padding:8px;color:#2459a2;font-size:calc(11px * var(--hr-font-scale,1));border:1px solid #c7d6eb;border-radius:7px;background:#fff;line-height:1.5}
+.hr-font-reset:hover{background:#f3f7ff}
+.hr-font-panel :focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+@keyframes hr-font-enter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.hr-font-panel{right:12px;top:64px;max-height:calc(100dvh - 76px)}}
+@media(prefers-reduced-motion:reduce){.hr-font-panel{animation:none}}
+
+/* BEGIN TEXT SCALE — mirrors fixed text sizes in the imported styles; layout and icons keep their dimensions. */
+html[data-hr-font-scale] body {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] h2 {
+    font-size: calc(15px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .brand {
+    font-size: calc(24px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .brand small {
+    font-size: calc(7.2px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .workspace-card strong {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .workspace-card small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .nav-label {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .sidebar nav button {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .sidebar nav button b {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .avatar {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .profile-avatar {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .sidebar-profile strong {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .sidebar-profile small {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .breadcrumb {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .today-label {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .access-chip {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .top-avatar {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .eyebrow {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .page-eyebrow {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .page-heading h1 {
+    font-size: calc(30px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .page-heading p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .filter-select select {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .search-box input {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .custom-range {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .active-filters {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .active-filters .reset-filter {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .stat-top {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .stat-value {
+    font-size: calc(34px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .stat-bottom {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .panel-heading h2 {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .panel-heading p {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .text-button {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .funnel-row {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .funnel-stage {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .funnel-row strong {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .funnel-row small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .funnel-footer {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .funnel-footer b {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .funnel-footer button {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .segmented button {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .segmented.small button {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .chart-legend {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .count-pill {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] table {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] th {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] td {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .person-cell strong {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .person-cell a,html[data-hr-font-scale] .person-cell small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .direction-text {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .cell-sub {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .badge {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tiny-avatar {
+    font-size: calc(7px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .recruiter-cell>span:last-child {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .recent-panel .candidate-table th {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .recent-panel .avatar {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .source-total strong {
+    font-size: calc(29px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .source-total>span {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .source-list>div>span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .source-list strong {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .source-list strong small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .main-footer {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .candidate-filter-row>span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .candidate-filter-row .filter-select select {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .pagination {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .empty h3 {
+    font-size: calc(14px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .empty p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .kanban-heading {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .kanban-heading>span {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .kanban-city {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .kanban-card>strong {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .kanban-card>p {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .kanban-card>div>span:nth-child(2) {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .kanban-empty {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .calendar-date strong {
+    font-size: calc(20px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .calendar-date span {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .interview-time {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .interview-time small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .interview-person strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .interview-person span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .interview-item>.muted {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .report-banner h2 {
+    font-size: calc(17px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .report-banner p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .role-label {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .access-state {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .info-strip {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .reference-card p {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .reference-card p>span {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .modal-heading h2 {
+    font-size: calc(19px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .modal-heading p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .form-section-label {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .form-section-label span {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .field {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .field input,html[data-hr-font-scale] .field select,html[data-hr-font-scale] .field textarea {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .field small {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .contact-choice button {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .stages-details summary {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .stage-checks>label,html[data-hr-font-scale] .checkbox-label {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .form-footer>span {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .error-message {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .history {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .history span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .history small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .toast {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .upload-zone strong {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .upload-zone span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .import-form>p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .import-results {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .loading-screen p {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fatal-banner {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-story>p {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-art-footer {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-welcome {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-card h2 {
+    font-size: calc(32px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-card>p {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-card .field {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-card .field input {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-card .button {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-side footer {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+@media (min-width:1600px) {
+    html[data-hr-font-scale] .stat-value {
+        font-size: calc(38px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .panel-heading h2 {
+        font-size: calc(14px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .page-heading h1 {
+        font-size: calc(34px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .page-heading p {
+        font-size: calc(12px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .button {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .filter-select select,html[data-hr-font-scale] .search-box input {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+}
+@media (max-width:1250px) {
+    html[data-hr-font-scale] .page-heading h1 {
+        font-size: calc(27px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .heading-actions .button {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .stat-top {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .stat-value {
+        font-size: calc(29px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .stat-bottom {
+        font-size: calc(8px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .panel-heading h2 {
+        font-size: calc(12px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .panel-heading p {
+        font-size: calc(8px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .funnel-stage {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .recent-panel .person-cell strong {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+}
+@media (max-width:1020px) {
+    html[data-hr-font-scale] .stat-top {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .stat-value {
+        font-size: calc(32px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .stat-bottom {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+}
+@media (max-width:760px) {
+    html[data-hr-font-scale] .breadcrumb {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .topbar-right .today-label {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .page-heading h1 {
+        font-size: calc(29px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .page-heading p {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .heading-actions .button {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .filter-select select {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .stat-top {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .stat-value {
+        font-size: calc(32px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .stat-bottom {
+        font-size: calc(8px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .panel-heading h2 {
+        font-size: calc(12px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .chart-legend {
+        font-size: calc(8px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .panel-actions .button {
+        font-size: calc(8px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .candidate-filter-row>span {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .panel-heading .segmented button {
+        font-size: calc(8px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .main-footer {
+        font-size: calc(7px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .modal-heading h2 {
+        font-size: calc(18px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .modal-heading p {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .field {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .field input,html[data-hr-font-scale] .field select,html[data-hr-font-scale] .field textarea {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .toast {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .interview-time {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .interview-person strong {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .interview-person span {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .info-strip {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .report-banner h2 {
+        font-size: calc(15px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .report-banner p {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .login-story .eyebrow {
+        font-size: calc(7px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .login-story h1 {
+        font-size: calc(30px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .login-art .brand {
+        font-size: calc(21px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .login-art .brand small {
+        font-size: calc(6px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .login-card h2 {
+        font-size: calc(28px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .custom-range input {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+}
+html[data-hr-font-scale] .stat-detail {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .reject-action {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .audit-title strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .audit-title>span {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .audit-body>p {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .audit-body>small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .audit-body details {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .audit-changes>div {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+@media (max-width:760px) {
+    html[data-hr-font-scale] .stat-detail {
+        font-size: calc(7px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .form-footer .button.danger {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+}
+html[data-hr-font-scale] .sidebar .brand {
+    font-size: calc(21px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-section-bar h2 {
+    font-size: calc(23px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-hero h2 {
+    font-size: calc(25px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-card>strong {
+    font-size: calc(15px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-card>span:not(.tw-avatar):not(.tw-rank) {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-card>small {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-avatar {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-avatar.large {
+    font-size: calc(23px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-online-text {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-metrics b {
+    font-size: calc(25px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-metrics small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-rank {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-city-cover>span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-city-body h3 {
+    font-size: calc(19px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-city-body p {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-city-body p strong {
+    font-size: calc(29px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-city-body small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-vacancy h3 {
+    font-size: calc(18px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-kicker {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-vacancy p,html[data-hr-font-scale] .tw-vacancy-metrics {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-open-count {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-assignees button {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-assignees small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-footnote {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-dialog-body h3 {
+    font-size: calc(16px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-assignment-editor>div {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-hero h2 {
+    font-size: calc(22px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-hero span {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-hero p {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-stats>div {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-stats b {
+    font-size: calc(27px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-vacancies span {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-profile-vacancies small {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-empty h3 {
+    font-size: calc(16px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-empty p {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-live {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-chat-bell b {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-chat-sidebar h2 {
+    font-size: calc(18px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-chat-sidebar .tw-search {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-chat-sidebar strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-chat-sidebar small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-conversation>header strong {
+    font-size: calc(14px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-conversation>header small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-chat-day {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-message-author {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-message>p {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-message>small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-file-name {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-candidate-mention {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-compose>textarea {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-attachments .button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-attachments>span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-stickers button {
+    font-size: calc(18px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-animated-sticker {
+    font-size: calc(55px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-reply-context {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-topic-tabs button {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-topic-badge {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-post>header small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-post h2 {
+    font-size: calc(21px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-post-author {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-prewrap {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-reactions button {
+    font-size: calc(14px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-reactions button span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-team-log summary {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-team-log p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-team-log small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-archive-month {
+    font-size: calc(15px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .tw-reserve-mark {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+@media (max-width:750px) {
+    html[data-hr-font-scale] .tw-profile-card>strong {
+        font-size: calc(12px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .tw-profile-metrics small {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .tw-hero h2 {
+        font-size: calc(20px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .tw-hero p {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .tw-city-body h3 {
+        font-size: calc(16px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .tw-profile-stats>div {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+}
+html[data-hr-font-scale] .an-kicker {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-summary h2 {
+    font-size: calc(24px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-summary p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-conversion {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-conversion b {
+    font-size: calc(40px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-kpi>span:not(.an-kpi-icon) {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-kpi>strong {
+    font-size: calc(36px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-kpi>small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-kpi>button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-funnel>button {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-funnel strong {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-funnel small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-mini-metrics {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-chart-detail {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-donut-label strong {
+    font-size: calc(30px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-donut-label small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-source-list button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-source-list b {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .an-source-list small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-dict-row>span {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-dict-confirm {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-workload .tw-section-bar p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-progress-value {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-poll>header>small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-poll-status {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-poll h2 {
+    font-size: calc(21px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-poll-deadline {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-poll-options>button {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-poll-options>button>b {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-poll footer {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-respondents {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-city-avatar-button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-profile-plan {
+    font-size: calc(10px * var(--hr-font-scale)) !important
+}
+html[data-hr-font-scale] .mg-profile-plan-banner {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+@media (max-width:650px) {
+    html[data-hr-font-scale] .an-summary h2 {
+        font-size: calc(19px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .an-conversion b {
+        font-size: calc(29px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .an-conversion {
+        font-size: calc(8px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .an-kpi>strong {
+        font-size: calc(30px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .an-funnel>button {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .an-source-list button {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+}
+html[data-hr-font-scale] .mg-daily-eyebrow {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-daily-heading h2 {
+    font-size: calc(23px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-daily-heading p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-overview-polls>.tw-section-bar>.muted {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-completed-polls>summary {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .mg-completed-polls>summary:before {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+@media (max-width:750px) {
+    html[data-hr-font-scale] .mg-daily-heading h2 {
+        font-size: calc(20px * var(--hr-font-scale))
+    }
+}
+html[data-hr-font-scale] .fv-hero h2 {
+    font-size: calc(24px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-hero p {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-hero>strong {
+    font-size: calc(36px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-hero>strong>small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-in-focus {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-candidate-name {
+    font-size: calc(16px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-phone {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-direction {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-meta {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-note {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-expiry {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-expiry small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-card>footer .button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-card>footer .text-button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-sort {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-personal {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-durations>button {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-custom-days>span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-form .field>small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-saved h3 {
+    font-size: calc(20px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .fv-saved p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+@media (max-width:700px) {
+    html[data-hr-font-scale] .fv-hero h2 {
+        font-size: calc(19px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .fv-hero p {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .fv-hero>strong {
+        font-size: calc(25px * var(--hr-font-scale))
+    }
+}
+html[data-hr-font-scale] .wp-section-title h3 {
+    font-size: calc(14px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-section-title>select,html[data-hr-font-scale] .wp-section-title input[type=date],html[data-hr-font-scale] .wp-calendar-controls input {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-empty {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-task strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-task small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-task p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-task .text-button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-stale strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-stale small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-stale b {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-week small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-week b {
+    font-size: calc(19px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-calendar-event>span {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-calendar-event strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-calendar-event small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-comparison>.muted {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-section-title small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-compare-metrics span {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-compare-metrics strong {
+    font-size: calc(29px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-compare-metrics strong small {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-compare-metrics .text-button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-compare-footer {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-dialog-body p {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-notice strong {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-notice p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-notice small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-duplicate {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-duplicate>strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-duplicate .checkbox-label {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-task-editor .field {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-timeline>summary {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-timeline strong {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-timeline small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-timeline p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-bulk-bar strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-bulk-bar .button {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-permissions .checkbox-label {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-backup-body>.muted {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-backup-row strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-backup-row small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-backup-row .button,html[data-hr-font-scale] .wp-backup-row .text-button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-recommendations>.muted {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-recommendations strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-recommendations small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-chat-search input {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-chat-search>button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-chat-reply {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-chat-reply strong {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-message-tools>button {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-message-reactions>button {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-pinned {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-message-editor strong {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-message-editor textarea {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-post-flags>span {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-post-ack>.button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-post-ack>small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-post-ack>details {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-post-ack details p {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-post-settings .checkbox-label {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-install>.button {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-installed {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-install-help {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .wp-install-help small {
+    font-size: calc(9px * var(--hr-font-scale))
+}
+@media (max-width:750px) {
+    html[data-hr-font-scale] .wp-compare-metrics>div>.text-button {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .wp-overview>.panel-heading>.segmented>button {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .wp-week b {
+        font-size: calc(16px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .wp-chat-search>button {
+        font-size: calc(9px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .wp-section-title h3 {
+        font-size: calc(12px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .wp-section-title>select {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+}
+html[data-hr-font-scale] .sidebar .brand {
+    font-size: calc(24px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .brand small,html[data-hr-font-scale] .login-art .brand small {
+    font-size: calc(8px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .login-art .brand {
+    font-size: calc(26px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .loading-brand {
+    font-size: calc(25px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bk-notice-head small {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bk-notice-head h2 {
+    font-size: calc(16px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bk-notice>p {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bk-notice-list li {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bk-countdown strong {
+    font-size: calc(28px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bk-countdown span {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bk-notice .bk-audio-warning {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bk-notice-actions .button {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-header h2 {
+    font-size: calc(23px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-header>div>p:last-child {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-kicker {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-section-heading h3 {
+    font-size: calc(16px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-section-heading p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-field {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-field>input,html[data-hr-font-scale] .bs-field>select {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-field small,html[data-hr-font-scale] .bs-help {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-checkbox {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-actions .button,html[data-hr-font-scale] .bs-upload>.button,html[data-hr-font-scale] .bs-browser-options>.button {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-browser-options strong {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-browser-options p {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-upload input[type=file] {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-upload input[type=file]::file-selector-button {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-error {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-success {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-conflict {
+    font-size: calc(12px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-slot>legend {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-days>legend {
+    font-size: calc(10px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-days>label {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-schedule-list strong {
+    font-size: calc(13px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-schedule-list span {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+html[data-hr-font-scale] .bs-schedule-list time {
+    font-size: calc(15px * var(--hr-font-scale))
+}
+@media (max-width:480px) {
+    html[data-hr-font-scale] .bs-header h2 {
+        font-size: calc(20px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .bs-header>div>p:last-child {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .bs-slot-fields input {
+        font-size: calc(11px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .bs-schedule-list time {
+        font-size: calc(13px * var(--hr-font-scale))
+    }
+    html[data-hr-font-scale] .bs-days>label {
+        font-size: calc(10px * var(--hr-font-scale))
+    }
+}
+html[data-hr-font-scale] .hr-field-message {
+    font-size: calc(11px * var(--hr-font-scale))
+}
+/* END TEXT SCALE */
+
+/* Chart text follows the same personal preference; SVG icon dimensions stay unchanged. */
+.recharts-wrapper .recharts-text{font-family:var(--font)}
+html[data-hr-font-scale] .recharts-cartesian-axis-tick-value[font-size="9"]{font-size:calc(9px * var(--hr-font-scale))}
+html[data-hr-font-scale] .recharts-cartesian-axis-tick-value[font-size="10"]{font-size:calc(10px * var(--hr-font-scale))}
+html[data-hr-font-scale] .recharts-legend-wrapper{font-size:calc(11px * var(--hr-font-scale))!important}

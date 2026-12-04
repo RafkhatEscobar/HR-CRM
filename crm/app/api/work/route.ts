@@ -1,0 +1,5 @@
+import {assertOrigin,bodyObject,errorResponse,requireUser} from '@/lib/auth';
+import {bulkAction,candidateTimeline,duplicateMatches,readNotices,taskAction,workData} from '@/lib/work-store';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+export function GET(request:Request){try{const actor=requireUser(request),params=new URL(request.url).searchParams;return Response.json(params.has('phone')?{matches:duplicateMatches(actor,params.get('phone')||'')}:params.has('candidateId')?candidateTimeline(actor,params.get('candidateId')||''):workData(actor),{headers:{'Cache-Control':'no-store'}});}catch(e){return errorResponse(e);}}
+export async function POST(request:Request){try{assertOrigin(request);const actor=requireUser(request),input=await bodyObject(request);if(input.action==='bulk')return Response.json({changed:bulkAction(actor,input)});if(input.action==='read'){readNotices(actor,input);return Response.json({ok:true});}return Response.json({id:taskAction(actor,input)});}catch(e){return errorResponse(e);}}

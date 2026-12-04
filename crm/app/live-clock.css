@@ -1,0 +1,10 @@
+.topbar .hr-live-clock{display:flex;align-items:center;gap:8px;flex-shrink:0;color:#7b89a0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hr-live-clock>svg{flex-shrink:0}
+.hr-live-clock time{display:grid;gap:3px;line-height:1.25}
+.hr-live-clock .hr-clock-date{font-size:calc(10px * var(--hr-font-scale,1))}
+.hr-live-clock .hr-clock-time{display:flex;align-items:baseline;gap:6px;color:#36557d;font-size:calc(12px * var(--hr-font-scale,1));font-weight:600;letter-spacing:.3px}
+.hr-live-clock .hr-clock-time small{font-size:calc(8px * var(--hr-font-scale,1));font-weight:400;letter-spacing:0;color:#8292a8}
+.topbar{height:auto;min-height:72px;padding-block:12px}
+.topbar .topbar-right{min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:10px}
+@media(max-width:1500px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar .hr-live-clock>svg{display:none}.topbar .hr-live-clock{gap:0}}
+@media(max-width:760px){.topbar{min-height:59px;padding-block:10px;column-gap:10px}.topbar .topbar-right{flex:1;column-gap:8px!important}.hr-live-clock .hr-clock-date{font-size:calc(9px * var(--hr-font-scale,1))}.hr-live-clock .hr-clock-time{font-size:calc(11px * var(--hr-font-scale,1))}}

@@ -1,0 +1,147 @@
+.stack {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.stack > section {
+  min-width: 0;
+}
+
+.headingActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.updated, .note, .empty {
+  color: #526780;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.empty, .note {
+  margin: 0 20px 16px;
+}
+
+.note {
+  margin-top: 14px;
+}
+
+.error {
+  margin: 0 20px 16px;
+}
+
+.activity th, .activity td {
+  min-width: 95px;
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.activity tbody th {
+  min-width: 150px;
+  font-weight: 600;
+  color: #28425f;
+}
+
+.activity tbody td {
+  color: #3f5570;
+}
+
+.role {
+  display: block;
+  margin-top: 4px;
+  max-width: 180px;
+  white-space: normal;
+  color: #526780;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.activity time, .count {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.screen {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #23634a;
+  font-weight: 600;
+}
+
+.screen::before {
+  content: '';
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #2e8966;
+}
+
+.dayGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 20px 16px;
+}
+
+.dayButton {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 10px;
+  align-items: center;
+  padding: 13px 15px;
+  border: 1px solid #d4dfed;
+  border-radius: 10px;
+  background: #fff;
+  color: #365172;
+  text-align: left;
+  font-size: 13px;
+}
+
+.dayButton[aria-pressed='true'] {
+  background: #eef5ff;
+  border-color: #82a7df;
+  color: #224f95;
+}
+
+.dayButton:focus-visible {
+  outline: 2px solid #2b67bc;
+  outline-offset: 2px;
+}
+
+.dayButton small {
+  color: #526780;
+  font-size: 11px;
+}
+
+.dayButton .count {
+  grid-row: span 2;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.sectionLabel {
+  margin: 0 20px 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #28425f;
+}
+
+@media (max-width: 600px) {
+  .stack :global(.panel-heading) {
+    flex-wrap: wrap;
+  }
+
+  .dayButton {
+    padding: 10px;
+  }
+
+  .dayButton .count {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,14 @@
+.crm-guided-outcome { display: grid; gap: 12px; margin-bottom: 14px; }
+.crm-outcome-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.crm-outcome-options .button[aria-pressed='true'] { background: #eaf2ff; color: #174c9b; border-color: #a3c3f8; }
+.crm-guided-outcome p { display: flex; align-items: center; gap: 6px; margin: 0; }
+.crm-arrival-editor { min-width: 0; border: 1px solid var(--border, #dbe4f0); border-radius: 10px; margin: 12px 0; padding: 10px 14px 14px; }
+.crm-arrival-editor legend { padding: 0 6px; font-weight: 650; }
+.crm-arrival-editor p { margin: 0 0 10px; }
+.crm-arrival-input { display: flex; align-items: end; gap: 8px; margin-bottom: 10px; }
+.crm-arrival-input .icon-button { margin-bottom: 4px; }
+.crm-candidate-tabs { margin-bottom: 14px; }
+.crm-arrival-cell small { display: block; white-space: nowrap; color: var(--muted, #526585); }
+.crm-additions > h3, .crm-additions > p { margin: 14px 20px; }
+.crm-addition-counts { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 20px; }
+.crm-addition-counts span { background: #edf4ff; color: #24436b; padding: 8px 12px; border-radius: 9px; }

@@ -1,0 +1,29 @@
+a.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  color: #176341;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+a.link:hover {
+  text-decoration: underline;
+}
+
+a.link:focus-visible {
+  outline: 2px solid #237c56;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+a.link[aria-busy="true"] {
+  cursor: wait;
+}
+
+.notice {
+  display: block;
+  margin-top: 4px;
+}

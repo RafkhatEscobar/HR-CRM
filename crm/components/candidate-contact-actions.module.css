@@ -1,0 +1,41 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+
+@media (hover: hover) {
+  .actions {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :global(.candidate-table tbody tr):is(:hover, :focus-visible) .actions,
+  :global(.modal):hover .actions,
+  .actions:has(:focus-visible) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.actions a.jabber {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  color: #2459a3;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.jabber:hover {
+  text-decoration: underline;
+}
+
+.jabber:focus-visible {
+  outline: 2px solid #2459a3;
+  outline-offset: 2px;
+  border-radius: 3px;
+}

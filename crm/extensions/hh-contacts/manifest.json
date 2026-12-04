@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Воронка HR · контакты и пакеты HH",
+  "version": "1.1.7",
+  "minimum_chrome_version": "120",
+  "description": "Передаёт контакты HH в Воронку HR, открывает чат WhatsApp Web и напоминает об окончании пакетов.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtZ++8yChsw5xFtZKmfOmpxwjsA4+9JsCI9oAx165x59DnJevL6/AOS3hUf9Kyiz1kg4aZIIjip4ULmWMXMOGQzLerKdTeIPxcdafjVljabeWAf/c/YvPSUPFzRtvHjnVjJRH7IMI41NbYmnpGN4FykzZTpLcgsk5qdxvBEWZ/5cyuWI9ub+jtKmDJsZEXWCYdmJJu3HyocikOcmrFaqq8JR/d/D4Vn5wfSEvQZ/nftn0XJDXa0vzb7uEhfSLFQMmaBkGd/OUwdEQ/i+5JBfQlwILV8QieWRh95biHGeevvfPJtpBZdr/rZJbGPNU12REaHHoFhAhFVjh2xsmhy8tbwIDAQAB",
+  "incognito": "not_allowed",
+  "permissions": ["activeTab", "scripting", "clipboardWrite", "storage", "alarms", "notifications", "nativeMessaging"],
+  "host_permissions": ["http://127.0.0.1/voronkahr*", "http://localhost/voronkahr*", "https://nsvision-int.nsv.hq/hhvoronka*", "http://nsvision-int.nsv.hq/hhvoronka*", "https://web.whatsapp.com/*"],
+  "externally_connectable": { "matches": ["http://127.0.0.1/voronkahr*", "http://localhost/voronkahr*", "https://nsvision-int.nsv.hq/hhvoronka*", "http://nsvision-int.nsv.hq/hhvoronka*"] },
+  "content_scripts": [{
+    "matches": ["https://*.hh.kz/*", "https://*.hh.ru/*"],
+    "js": ["resume-dom.js", "content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_title": "Воронка HR · HH",
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": { "128": "icon.png" },
+  "background": { "service_worker": "background.js", "type": "module" }
+}
